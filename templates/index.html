@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech To Text App</title>
+    <link rel="stylesheet" href="C:\Users\LENOVO\vscode programs\web dev\PythonProgrammingProject\speach_to_text\SecondSemesterAssigmentForPython\static\style.css">
+</head>
+<body>
+
+<header>
+    <abbr title="Speech To Text Application">STTA</abbr>
+    <h2>Welcome User 🎧</h2>
+</header>
+
+<main>
+    <aside>
+        <button title="Upload A File" id="uploadF">^</button>
+        <button title="Record" id = "Record">🎙️</button>
+        <button title="PDF" id = "genPDF">📝</button>
+        <button title="Save" id = "SavaPDf">💾</button>
+        <button title="Edit" id="Edit">✒️</button>
+    </aside>
+
+    <section>
+        <textarea id="transText" placeholder="Your transcribed text will appear here..." readonly disabled></textarea>
+    </section>
+</main>
+
+<footer id = "UploadMethod">
+    <p id="msg"></p>
+    <!-- <input type="file" id="fileinput" accept="audio/*">
+    <button id="submitbtn">Transcribe</button> -->
+</footer>
+<script src="C:\Users\LENOVO\vscode programs\web dev\PythonProgrammingProject\speach_to_text\SecondSemesterAssigmentForPython\static\script.js"></script>
+</body>
+</html>
