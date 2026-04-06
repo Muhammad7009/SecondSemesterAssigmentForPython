@@ -1,0 +1,189 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <style>
+        body{
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .container{
+            border: 1px solid black ;
+            max-height: fit-content;
+            padding: 10px;
+            margin: 150px auto;
+            text-align: center;
+            font-size: large;
+            border-radius:24px;
+            background-color:transparent;
+            width: 300px;
+        }
+        input {
+            border: none;
+            border-bottom: 1px solid black;
+            background-color: transparent;
+            font-size: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 5px;
+            margin: 5px;
+            width: 90%;
+        }
+        button{
+            width: 250px;
+            border-radius: 25px;
+            font-size: 20px;
+            background-color: transparent;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 5px;
+            margin: 5px;
+        }
+        button:hover{
+            background-color: aliceblue;
+        }
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <section class="container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <input type="email" id="email" placeholder="Email" required><br>
+            <input type="text" id="user_name" placeholder="Username" required><br>
+            <input type="password" id="password" placeholder="Password" required><br>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+        <p id="message"></p>
+    </section>
+
+    <script>
+        const form = document.getElementById("signupForm");
+        const messageEl = document.getElementById("message");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();  // stop normal form submit
+
+            const email = document.getElementById("email").value;
+            const user_name = document.getElementById("user_name").value;
+            const password = document.getElementById("password").value;
+
+            try {
+                const response = await fetch("/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, user_name, password })
+                });
+
+                const data = await response.json();
+
+                messageEl.innerText = data.message;
+                messageEl.style.color = response.ok ? "green" : "red";
+
+                if(response.ok){
+                    form.reset(); // clear inputs
+                }
+            } catch (err) {
+                messageEl.innerText = "Something went wrong!";
+                messageEl.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <style>
+        body{
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .container{
+            border: 1px solid black ;
+            max-height: fit-content;
+            padding: 10px;
+            margin: 150px auto;
+            text-align: center;
+            font-size: large;
+            border-radius:24px;
+            background-color:transparent;
+            width: 300px;
+        }
+        input {
+            border: none;
+            border-bottom: 1px solid black;
+            background-color: transparent;
+            font-size: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 5px;
+            margin: 5px;
+            width: 90%;
+        }
+        button{
+            width: 250px;
+            border-radius: 25px;
+            font-size: 20px;
+            background-color: transparent;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 5px;
+            margin: 5px;
+        }
+        button:hover{
+            background-color: aliceblue;
+        }
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <section class="container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <input type="email" id="email" placeholder="Email" required><br>
+            <input type="text" id="username" placeholder="Username" required><br>
+            <input type="password" id="password" placeholder="Password" required><br>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="/login">Login</a></p>
+        <p id="message"></p>
+    </section>
+
+    <script>
+       const form = document.getElementById("signupForm")
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault()
+
+    const payload = {
+        email: document.getElementById("email").value,
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+    }
+
+    const res = await fetch("/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    })
+
+    const data = await res.json()
+
+    document.getElementById("message").innerText = data.message
+})
+
+    </script>
+</body>
+</html>

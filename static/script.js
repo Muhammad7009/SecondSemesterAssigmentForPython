@@ -4,7 +4,7 @@ const recordBtn = document.getElementById("Record");
 const editBtn = document.getElementById("Edit");
 const saveBtn = document.getElementById("SavaPDf");
 const uploadArea = document.getElementById("UploadMethod");
-
+const downloadbtn = document.getElementById("genPDF");
 let mediaRecorder, audioChunks = [];
 
 textarea.setAttribute("readonly", true);
@@ -95,15 +95,73 @@ recordBtn.onclick = async () => {
 
 /* ========= EDIT MODE ========= */
 editBtn.onclick = () => {
-    textarea.removeAttribute("readonly");
+   
     textarea.focus();
-};
+
+if(textarea.value){
+    textarea.removeAttribute("disabled");
+    textarea.removeAttribute("readonly");
+}
+else{
+    textarea.setAttribute("disabled")
+}}
+/*=======Download PDF===========*/
+
+async function downloadTranscript() {
+    alert("Downloading please wait!!!");
+    transcript = document.getElementById("transText").value
+    if(transcript){
+    try{
+    const response = await fetch("/download_transcript", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ data: transcript })
+    });
+
+    const blob = await response.blob();
+
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "transcript.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();}
+    catch(error){
+        alert("ERROR! Problem occur while downloading..")
+    }
+}}
+
 
 /* ========= SAVE TXT ========= */
 saveBtn.onclick = () => {
+    if(textarea.value){
     const blob = new Blob([textarea.value], { type: "text/plain" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = "transcript.txt";
-    link.click();
+    link.click();}
+
+};
+// log out
+
+
+async function logout() {
+    
+
+    try {
+        const response = await fetch("/logout", {method :"POST"});
+
+        // since Flask redirects, we manually redirect
+        if (response.redirected) {
+            window.location.href = response.url;
+        } else {
+            window.location.href = "/login";
+        }
+
+    } catch (error) {
+        console.error("Logout failed:", error);
+    }
 };

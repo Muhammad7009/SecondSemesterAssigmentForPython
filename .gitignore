@@ -1,0 +1,7 @@
+__pycache__/
+venv/
+*.wav
+*.mp3
+*.log
+.env
+chunk_*.wav

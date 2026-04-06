@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<style>
+body {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    min-height: 100px;
+    padding: 20px;
+    text-align: center;
+}
+.container {
+    border: 1px solid black;
+    max-height: fit-content;
+    padding: 20px;
+    margin: 150px auto 0 auto;
+    width: 350px;
+    border-radius: 24px;
+    background-color: transparent;
+}
+input {
+    border: none;
+    background: transparent;
+    border-bottom: 1px solid black;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+    width: 250px;
+    margin: 10px 0;
+    padding: 5px;
+}
+button {
+    width: 250px;
+    border-radius: 25px;
+    font-size: 20px;
+    margin: 10px 0;
+    padding: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: aliceblue;
+}
+#message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+<body>
+    <div class="container" >
+        <h2>LOGIN</h2>
+        <form id="loginForm">
+    <input type="text" name="identifier" placeholder="Email or Username">
+    <input type="password" name="password" placeholder="Password">
+    <button type="submit">Login</button>
+    <p>NEW HERE ? <a href="/signup">Sign Up</a></p>
+</form>
+
+<p id="error"></p>
+</div>
+    <script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault()
+
+    const data = Object.fromEntries(new FormData(e.target))
+
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+
+    if (res.redirected) {
+        window.location.href = res.url
+    } else {
+        const err = await res.json()
+        document.getElementById("error").innerText = err.message
+    }
+
+})
+
+</script>
+</body>
+</html>
